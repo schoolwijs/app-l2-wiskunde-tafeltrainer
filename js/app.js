@@ -29,6 +29,9 @@ const mode = sw?.context.mode ?? 'standalone';
 const TABLES_KEY = 'tafeltrainer.tables';
 const remember = !assigned && (mode === 'learner' || mode === 'standalone');
 
+// On the digibord the whole class thinks along: no input, no XP, the teacher reveals the answer.
+const classroom = mode === 'classroom';
+
 function rememberedTables() {
   if (!remember) return null;
   try {
@@ -121,9 +124,25 @@ function askQuestion() {
   input.value = '';
   updateCheckButton();
   $('feedback').hidden = true;
-  $('answerForm').hidden = false;
-  input.focus();
+  $('answerForm').hidden = classroom;
+  $('board').hidden = !classroom;
+  $('revealBtn').disabled = false;
+  $('boardNextBtn').textContent = state.index + 1 < state.series.length ? 'Volgende' : 'Afronden';
+  if (classroom) $('revealBtn').focus();
+  else input.focus();
   state.shownAt = performance.now();
+}
+
+function revealAnswer() {
+  setSumAnswer(String(state.series[state.index].answer), 'answer-shown');
+  $('revealBtn').disabled = true;
+  $('boardNextBtn').focus();
+}
+
+function nextOnBoard() {
+  setProgress(state.index + 1);
+  sw?.progress(state.index + 1, state.series.length);
+  nextQuestion();
 }
 
 function setSumAnswer(text, className) {
@@ -206,6 +225,15 @@ function nextQuestion() {
 // ---------- (d) Resultaat ----------
 function showResult() {
   const max = state.series.length;
+  if (classroom) {
+    $('resultTitle').textContent = 'Reeks klaar!';
+    $('resultScore').textContent = `${max} sommen geoefend`;
+    $('resultHint').textContent = 'Goed gewerkt, allemaal samen!';
+    show('result');
+    $('againBtn').focus();
+    sw?.evidence.complete().catch(warn);
+    return;
+  }
   const { correct } = state;
   const praise = correct === max ? 'Alles juist' : correct >= max * 0.7 ? 'Knap gedaan' : 'Goed geoefend';
   const alias = sw?.context.learner?.alias;
@@ -232,8 +260,14 @@ $('keypad').addEventListener('click', (event) => {
 $('answerForm').addEventListener('submit', checkAnswer);
 $('startBtn').addEventListener('click', startSeries);
 $('nextBtn').addEventListener('click', nextQuestion);
+$('revealBtn').addEventListener('click', revealAnswer);
+$('boardNextBtn').addEventListener('click', nextOnBoard);
 $('againBtn').addEventListener('click', () => (assigned ? startSeries() : showSetup()));
 
+if (classroom) {
+  document.documentElement.classList.add('is-classroom');
+  $('setupTitle').textContent = 'Welke tafels oefenen we samen?';
+}
 if (assigned) startSeries();
 else showSetup();
 sw?.ready();
