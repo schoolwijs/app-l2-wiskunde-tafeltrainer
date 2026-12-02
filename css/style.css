@@ -1,0 +1,390 @@
+/* Tafeltrainer
+   1. Fallback for the Schoolwijs UI kit, so the app looks right when opened on its own.
+      Inside Schoolwijs, /_sdk/v1/theme.css loads after this file and takes over the sw-* classes.
+   2. The app's own layout. */
+
+/* ---------- 1. Fallback UI kit (same tokens as theme.css) ---------- */
+:root {
+  --sw-bg: #f7f9f7;
+  --sw-ink: #263c36;
+  --sw-muted: #6e7d76;
+  --sw-green: #366b52;
+  --sw-deep: #28543e;
+  --sw-line: #e3e9e3;
+  --sw-pink: #e74d83;
+  --sw-gold: #df9e31;
+  --sw-gold-soft: #fff1cb;
+  --sw-sage: #eaf0df;
+  --sw-radius: 22px;
+  --sw-shadow: 0 8px 28px #263c3610;
+  --sw-font-display: 'Nunito', system-ui, sans-serif;
+  --sw-font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sw-bg);
+  color: var(--sw-ink);
+  font-family: var(--sw-font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sw-gold);
+  outline-offset: 3px;
+}
+
+.sw-card {
+  background: #fff;
+  border: 1px solid var(--sw-line);
+  border-radius: var(--sw-radius);
+  box-shadow: var(--sw-shadow);
+  padding: 28px;
+}
+
+.sw-eyebrow {
+  margin: 0;
+  color: var(--sw-green);
+  font-family: var(--sw-font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sw-title {
+  margin: 0.25rem 0 0;
+  font-family: var(--sw-font-display);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.sw-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.7em 1.4em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sw-green);
+  color: #fff;
+  font: 800 1.05rem/1.2 var(--sw-font-display);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.sw-button:hover {
+  background: var(--sw-deep);
+}
+
+.sw-button:active {
+  transform: translateY(1px);
+}
+
+.sw-button:disabled {
+  background: var(--sw-line);
+  color: var(--sw-muted);
+  cursor: not-allowed;
+}
+
+.sw-button--secondary {
+  background: #fff;
+  color: var(--sw-deep);
+  box-shadow: inset 0 0 0 2px var(--sw-line);
+}
+
+.sw-button--secondary:hover {
+  background: var(--sw-sage);
+}
+
+.sw-pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+  background: var(--sw-sage);
+  color: var(--sw-deep);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sw-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 2px solid var(--sw-line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--sw-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.sw-tile:hover {
+  border-color: var(--sw-green);
+}
+
+.sw-tile[aria-pressed='true'] {
+  border-color: var(--sw-green);
+  background: var(--sw-sage);
+  color: var(--sw-deep);
+}
+
+.sw-input {
+  width: 100%;
+  padding: 0.5em 0.8em;
+  border: 2px solid var(--sw-line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--sw-ink);
+  font: inherit;
+}
+
+.sw-input:focus {
+  outline: none;
+  border-color: var(--sw-green);
+}
+
+/* ---------- 2. Layout ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.app {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.hint {
+  margin: 0.4rem 0 1.2rem;
+  color: var(--sw-muted);
+}
+
+.big {
+  width: 100%;
+  min-height: 60px;
+  font-size: 1.2rem;
+}
+
+/* (a) Kies je tafels */
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.table-grid .table-tile {
+  min-height: 84px;
+  padding: 8px 4px;
+}
+
+.tile-label {
+  color: var(--sw-muted);
+  font-size: 0.75rem;
+}
+
+.tile-number {
+  font: 800 2rem/1 var(--sw-font-display);
+}
+
+/* (b) Vraag */
+.progress-label {
+  margin: 0 0 6px;
+  color: var(--sw-muted);
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sw-sage);
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sw-green);
+  transition: width 0.3s ease;
+}
+
+.sum {
+  margin: 28px 0;
+  font: 800 clamp(3.2rem, 15vw, 6.5rem)/1.1 var(--sw-font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sum .op {
+  color: var(--sw-muted);
+  font-weight: 700;
+}
+
+.sum .unknown {
+  color: var(--sw-gold);
+}
+
+.sum .answer-right {
+  color: var(--sw-green);
+}
+
+.sum .answer-shown {
+  color: var(--sw-deep);
+}
+
+.answer {
+  display: grid;
+  gap: 14px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.answer-input {
+  padding: 0.15em;
+  font: 800 2.6rem/1.2 var(--sw-font-display);
+  text-align: center;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.key {
+  min-height: 64px;
+  border: 2px solid var(--sw-line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--sw-ink);
+  font: 800 1.7rem/1 var(--sw-font-display);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.key:hover {
+  border-color: var(--sw-green);
+}
+
+.key:active {
+  background: var(--sw-sage);
+}
+
+.key--wide {
+  grid-column: span 2;
+}
+
+.key--erase {
+  color: var(--sw-muted);
+}
+
+/* (c) Feedback */
+.feedback {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: var(--sw-radius);
+  background: var(--sw-gold-soft);
+  text-align: center;
+  animation: pop-in 0.25s ease-out;
+}
+
+.feedback.is-right {
+  background: var(--sw-sage);
+}
+
+.feedback-title {
+  margin: 0;
+  color: var(--sw-green);
+  font: 800 1.8rem/1.2 var(--sw-font-display);
+}
+
+.feedback-text {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.feedback-text:empty {
+  display: none;
+}
+
+.xp {
+  background: var(--sw-gold);
+  color: #fff;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* (d) Resultaat */
+.result {
+  text-align: center;
+}
+
+.score {
+  margin: 16px 0 4px;
+  color: var(--sw-green);
+  font: 800 clamp(2.2rem, 9vw, 3.6rem)/1.1 var(--sw-font-display);
+}
+
+/* Less motion: the OS setting, or the pupil's Schoolwijs preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-sw-reduced-motion='true'] *,
+html[data-sw-reduced-motion='true'] *::before,
+html[data-sw-reduced-motion='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
