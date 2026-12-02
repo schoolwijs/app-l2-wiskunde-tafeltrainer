@@ -22,9 +22,34 @@ async function connectSchoolwijs() {
 const sw = await connectSchoolwijs();
 const settings = sw?.context.settings ?? {};
 const assigned = Boolean(sw?.context.assignment); // the teacher already chose the tables
+const mode = sw?.context.mode ?? 'standalone';
+
+// Remember the last chosen tables. Inside Schoolwijs localStorage is the SDK's shim, which is
+// filled once connect() resolves (needs "uses": ["storage"] in schoolwijs.json).
+const TABLES_KEY = 'tafeltrainer.tables';
+const remember = !assigned && (mode === 'learner' || mode === 'standalone');
+
+function rememberedTables() {
+  if (!remember) return null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(TABLES_KEY));
+    return Array.isArray(saved) && saved.length ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function rememberTables(tables) {
+  if (!remember) return;
+  try {
+    localStorage.setItem(TABLES_KEY, JSON.stringify(tables));
+  } catch {
+    // No storage available (e.g. private mode): the app works fine without it.
+  }
+}
 
 const state = {
-  tables: normalizeTables(settings.tables),
+  tables: normalizeTables(rememberedTables() ?? settings.tables),
   count: normalizeCount(settings.count),
   series: [],
   index: 0,
@@ -75,6 +100,7 @@ function updateSetup() {
 
 // ---------- (b) Vraag ----------
 function startSeries() {
+  rememberTables(state.tables);
   state.series = makeSeries(state.tables, state.count);
   state.index = 0;
   state.correct = 0;
