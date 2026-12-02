@@ -1,14 +1,31 @@
 // Tafeltrainer: practise the multiplication tables in short series, without time pressure.
-import { TABLES, DEFAULT_TABLES, DEFAULT_COUNT, makeSeries } from './quiz.js';
+import { TABLES, makeSeries, normalizeTables, normalizeCount } from './quiz.js';
 import { classifyError } from './errors.js';
 import { explainMistake } from './feedback.js';
 
 const $ = (id) => document.getElementById(id);
 const input = $('answerInput');
+const warn = (err) => console.warn('Schoolwijs:', err);
+
+// Inside the Schoolwijs speler the SDK brings settings, rewards and a place for the evidence.
+// On its own (no /_sdk/v1.js) the app runs with the defaults and reports nothing.
+async function connectSchoolwijs() {
+  if (!window.Schoolwijs) return null;
+  try {
+    return await window.Schoolwijs.connect();
+  } catch (err) {
+    warn(err);
+    return null;
+  }
+}
+
+const sw = await connectSchoolwijs();
+const settings = sw?.context.settings ?? {};
+const assigned = Boolean(sw?.context.assignment); // the teacher already chose the tables
 
 const state = {
-  tables: [...DEFAULT_TABLES],
-  count: DEFAULT_COUNT,
+  tables: normalizeTables(settings.tables),
+  count: normalizeCount(settings.count),
   series: [],
   index: 0,
   correct: 0,
@@ -66,6 +83,7 @@ function startSeries() {
   $('tablesPill').hidden = false;
   show('quiz');
   askQuestion();
+  sw?.progress(0, state.series.length);
 }
 
 function askQuestion() {
@@ -111,10 +129,34 @@ function checkAnswer(event) {
   const q = state.series[state.index];
   const response = Number(input.value);
   const error = classifyError(q.table, q.factor, response);
+  const ms = Math.round(performance.now() - state.shownAt);
   if (error) state.missed.push(q);
   else state.correct += 1;
   setProgress(state.index + 1);
   showFeedback(q, response, error);
+  reportAnswer(q, response, error, ms);
+  sw?.progress(state.index + 1, state.series.length);
+}
+
+// Evidence per question; the speler decides the reward, the app only shows it.
+function reportAnswer(q, response, error, ms) {
+  if (!sw) return;
+  const index = state.index;
+  const answer = {
+    item: q.item,
+    skills: [q.skill],
+    correct: !error,
+    response: String(response),
+    expected: String(q.answer),
+    ms,
+  };
+  if (error) answer.errorType = error.type;
+  sw.evidence.answer(answer).then(({ reward }) => {
+    if (reward?.xp > 0 && state.index === index && !$('feedback').hidden) {
+      $('feedbackXp').textContent = `+${reward.xp} XP`;
+      $('feedbackXp').hidden = false;
+    }
+  }).catch(warn);
 }
 
 function showFeedback(q, response, error) {
@@ -139,8 +181,9 @@ function nextQuestion() {
 function showResult() {
   const max = state.series.length;
   const { correct } = state;
-  $('resultTitle').textContent =
-    correct === max ? 'Wauw, alles juist!' : correct >= max * 0.7 ? 'Knap gedaan!' : 'Goed geoefend!';
+  const praise = correct === max ? 'Alles juist' : correct >= max * 0.7 ? 'Knap gedaan' : 'Goed geoefend';
+  const alias = sw?.context.learner?.alias;
+  $('resultTitle').textContent = alias ? `${praise}, ${alias}!` : `${praise}!`;
   $('resultScore').textContent = `${correct} van de ${max} juist`;
   const missed = [...new Set(state.missed.map((q) => `${q.table} × ${q.factor}`))];
   $('resultHint').textContent = missed.length
@@ -148,6 +191,7 @@ function showResult() {
     : 'Elke som in één keer goed!';
   show('result');
   $('againBtn').focus();
+  sw?.evidence.complete({ score: correct, max }).catch(warn);
 }
 
 // ---------- Start ----------
@@ -162,6 +206,8 @@ $('keypad').addEventListener('click', (event) => {
 $('answerForm').addEventListener('submit', checkAnswer);
 $('startBtn').addEventListener('click', startSeries);
 $('nextBtn').addEventListener('click', nextQuestion);
-$('againBtn').addEventListener('click', showSetup);
+$('againBtn').addEventListener('click', () => (assigned ? startSeries() : showSetup()));
 
-showSetup();
+if (assigned) startSeries();
+else showSetup();
+sw?.ready();
