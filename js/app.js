@@ -183,10 +183,9 @@ function checkAnswer(event) {
   sw?.progress(state.index + 1, state.series.length);
 }
 
-// Evidence per question; the speler decides the reward, the app only shows it.
+// Evidence per question. XP is shown by the speler on its result card only, never per answer.
 function reportAnswer(q, response, error, ms) {
   if (!sw) return;
-  const index = state.index;
   const answer = {
     item: q.item,
     skills: [q.skill],
@@ -196,12 +195,7 @@ function reportAnswer(q, response, error, ms) {
     ms,
   };
   if (error) answer.errorType = error.type;
-  sw.evidence.answer(answer).then(({ reward }) => {
-    if (reward?.xp > 0 && state.index === index && !$('feedback').hidden) {
-      $('feedbackXp').textContent = `+${reward.xp} XP`;
-      $('feedbackXp').hidden = false;
-    }
-  }).catch(warn);
+  sw.evidence.answer(answer).catch(warn);
 }
 
 function showFeedback(q, response, error) {
@@ -210,7 +204,6 @@ function showFeedback(q, response, error) {
   $('feedback').classList.toggle('is-right', !error);
   $('feedbackTitle').hidden = Boolean(error);
   $('feedbackText').textContent = error ? explainMistake(q.table, q.factor, response, error) : '';
-  $('feedbackXp').hidden = true;
   $('nextBtn').textContent = state.index + 1 < state.series.length ? 'Volgende vraag' : 'Bekijk mijn resultaat';
   $('feedback').hidden = false;
   $('nextBtn').focus();

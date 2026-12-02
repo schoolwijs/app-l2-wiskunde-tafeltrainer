@@ -349,11 +349,6 @@ body {
   display: none;
 }
 
-.xp {
-  background: var(--sw-gold);
-  color: #fff;
-}
-
 @keyframes pop-in {
   from {
     opacity: 0;
