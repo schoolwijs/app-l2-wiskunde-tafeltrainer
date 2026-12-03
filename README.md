@@ -7,6 +7,7 @@ Oefen de maaltafels van 1 tot 10 in korte reeksen, zonder tijdsdruk. Voor het 2d
    *Controleer*.
 3. **Meteen feedback**: bij een fout legt de app vriendelijk uit wat er waarschijnlijk gebeurde, bv.
    "Bijna! 7 × 3 = 21. Jij gaf 24 — dat is 8 × 3, de buurtafel."
+   De som komt na drie andere terug, en ook vroeg in de volgende reeks.
 4. **Resultaat**: je score en de sommen die je nog eens kunt oefenen.
 
 Op het digibord (modus `classroom`) toont de app de som heel groot, zonder invoer. De leerkracht klikt op
@@ -42,7 +43,7 @@ met een eigen terugvalstijl in `css/style.css`.
 | `reward.xp` | de XP die de speler toekent, getoond als "+5 XP" (verborgen als het 0 is) |
 | `progress()` | "Vraag 3 van 10" in de voortgangsbalk van de speler |
 | `evidence.complete()` | einde van de reeks, met score en maximum |
-| `storage` | de laatst gekozen tafels, via de `localStorage`-shim van de SDK |
+| `storage` | de laatst gekozen tafels en de sommen die fout gingen, via de `localStorage`-shim van de SDK |
 
 **Fouttypes** (`errorTypes` in het manifest), bepaald door `js/errors.js`:
 

@@ -74,3 +74,28 @@ export function makeSeries(tables, count, random = Math.random) {
   }
   return series;
 }
+
+/**
+ * The series with `q` back at position `at`, in place of the last question. It stays the same when that is past the
+ * end, or when the series has this sum within three questions of it.
+ */
+export function bringBack(series, q, at) {
+  const nearby = series.slice(Math.max(0, at - 3), at + 3);
+  if (at >= series.length || nearby.some((other) => other.item === q.item)) return series;
+  return [...series.slice(0, at), q, ...series.slice(at, -1)];
+}
+
+/** The series with the `hard` items of its tables at every second place, after one new sum. */
+export function startWith(series, hard) {
+  const tables = new Set(series.map((q) => q.table));
+  let started = series;
+  let at = 1;
+  for (const item of hard) {
+    const [table, factor] = item.split('x').map(Number);
+    if (!tables.has(table) || !FACTORS.includes(factor)) continue;
+    const next = bringBack(started, question(table, factor), at);
+    if (next !== started) at += 2;
+    started = next;
+  }
+  return started;
+}
