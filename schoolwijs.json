@@ -4,7 +4,7 @@
   "title": "Tafeltrainer",
   "summary": "Oefen je maaltafels in korte reeksen, met uitleg bij elke fout.",
   "description": "Korte oefenreeksen op de maaltafels van 1 tot 10, zonder tijdsdruk. Na elke vraag krijgt de leerling meteen vriendelijke uitleg: had je de buurtafel, telde je op in plaats van te vermenigvuldigen, of wisselde je de cijfers om? De leerkracht kiest bij het toewijzen welke tafels en hoeveel vragen. Op het digibord toont de app de sommen groot, om klassikaal te oefenen.",
-  "cover": "cover.jpg",
+  "cover": "cover.svg",
   "languages": ["nl"],
   "grades": ["2", "3", "4"],
   "subjects": ["wiskunde"],
