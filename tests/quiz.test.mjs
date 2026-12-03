@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { makeSeries, normalizeTables, normalizeCount, DEFAULT_TABLES, DEFAULT_COUNT } from '../js/quiz.js';
+import { bringBack, makeSeries, normalizeTables, question, startWith, normalizeCount, DEFAULT_TABLES, DEFAULT_COUNT } from '../js/quiz.js';
 
 // Small seeded random generator, so every run sees the same series.
 function seeded(seed) {
@@ -73,4 +73,31 @@ test('normalizeCount clamps to 5..30 and falls back to the default', () => {
   assert.equal(normalizeCount('abc'), DEFAULT_COUNT);
   assert.equal(normalizeCount(undefined), DEFAULT_COUNT);
   assert.equal(DEFAULT_COUNT, 10);
+});
+
+const items = (series) => series.map((q) => q.item);
+const sums = (...list) => list.map((item) => question(...item.split('x').map(Number)));
+
+test('a sum comes back at its position, in place of the last question', () => {
+  const series = sums('2x1', '2x2', '2x3', '2x4', '2x5', '2x6', '2x7', '2x8');
+  assert.deepEqual(items(bringBack(series, series[0], 4)), ['2x1', '2x2', '2x3', '2x4', '2x1', '2x5', '2x6', '2x7']);
+});
+
+test('a sum does not come back after the end, or when the series has it nearby', () => {
+  const series = sums('2x1', '2x2', '2x3', '2x4', '2x5', '2x1');
+  assert.equal(bringBack(series, series[1], 6), series);
+  assert.equal(bringBack(series, series[0], 4), series);
+});
+
+test('a series starts with a new sum, then takes turns with the hard sums of its tables', () => {
+  const series = sums('2x1', '3x2', '2x3', '3x4', '2x5', '3x6');
+  assert.deepEqual(items(startWith(series, ['2x9', '7x8', '3x9'])), ['2x1', '2x9', '3x2', '3x9', '2x3', '3x4']);
+});
+
+test('hard sums take at most half of the series', () => {
+  const series = makeSeries([2], 6, seeded(4));
+  const hard = Array.from({ length: 10 }, (_, i) => `2x${i + 1}`);
+  const started = startWith(series, hard);
+  assert.equal(started.length, 6);
+  for (let i = 1; i < 6; i++) assert.notEqual(started[i].item, started[i - 1].item);
 });

@@ -1,5 +1,5 @@
 // Tafeltrainer: practise the multiplication tables in short series, without time pressure.
-import { TABLES, makeSeries, normalizeTables, normalizeCount } from './quiz.js';
+import { TABLES, bringBack, makeSeries, normalizeTables, normalizeCount, startWith } from './quiz.js';
 import { classifyError } from './errors.js';
 import { explainMistake } from './feedback.js';
 
@@ -48,6 +48,27 @@ function rememberTables(tables) {
     localStorage.setItem(TABLES_KEY, JSON.stringify(tables));
   } catch {
     // No storage available (e.g. private mode): the app works fine without it.
+  }
+}
+
+// The sums that went wrong come back in the next series, until they are right at the first try.
+const HARD_KEY = 'tafeltrainer.hard';
+
+function hardSums() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HARD_KEY));
+    return Array.isArray(saved) ? saved.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberSum(q, wentWrong) {
+  const others = hardSums().filter((item) => item !== q.item);
+  try {
+    localStorage.setItem(HARD_KEY, JSON.stringify(wentWrong ? [...others, q.item] : others));
+  } catch {
+    // No storage available: the next series has new sums only.
   }
 }
 
@@ -105,6 +126,7 @@ function updateSetup() {
 function startSeries() {
   rememberTables(state.tables);
   state.series = makeSeries(state.tables, state.count);
+  if (!classroom) state.series = startWith(state.series, hardSums());
   state.index = 0;
   state.correct = 0;
   state.missed = [];
@@ -175,8 +197,11 @@ function checkAnswer(event) {
   const response = Number(input.value);
   const error = classifyError(q.table, q.factor, response);
   const ms = Math.round(performance.now() - state.shownAt);
-  if (error) state.missed.push(q);
-  else state.correct += 1;
+  if (error) {
+    state.missed.push(q);
+    state.series = bringBack(state.series, q, state.index + 4);
+  } else state.correct += 1;
+  rememberSum(q, state.missed.some((missed) => missed.item === q.item));
   setProgress(state.index + 1);
   showFeedback(q, response, error);
   reportAnswer(q, response, error, ms);
