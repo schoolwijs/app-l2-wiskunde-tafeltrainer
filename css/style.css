@@ -390,8 +390,20 @@ body {
   font-size: 1.5rem;
 }
 
-/* A question fits on a low screen without scrolling. On a wide one, the keypad sits next to the sum. */
-@media (max-height: 820px) {
+/* A digibord or a large screen: everything is bigger, so the last row can read it. */
+@media (min-width: 1800px) and (min-height: 840px) {
+  .app {
+    zoom: 1.5;
+  }
+
+  .is-classroom .sum {
+    font-size: 10.5rem;
+  }
+}
+
+/* A question fits on a low screen without scrolling. On a wide one, the keypad sits next to the sum.
+   A large screen is low too, because everything is bigger there. */
+@media (max-height: 820px), (min-width: 1800px) and (min-height: 840px) {
   .app {
     gap: 8px;
     padding: 10px 16px;
@@ -423,7 +435,7 @@ body {
   }
 }
 
-@media (max-height: 820px) and (min-width: 860px) {
+@media (max-height: 820px) and (min-width: 860px), (min-width: 1800px) and (min-height: 840px) {
   html:not(.is-classroom) .app {
     max-width: 920px;
   }
