@@ -390,6 +390,60 @@ body {
   font-size: 1.5rem;
 }
 
+/* A question fits on a low screen without scrolling. On a wide one, the keypad sits next to the sum. */
+@media (max-height: 820px) {
+  .app {
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  #quiz {
+    padding: 18px;
+  }
+
+  .sum {
+    margin: 16px 0;
+  }
+
+  .answer,
+  .keypad {
+    gap: 8px;
+  }
+
+  .answer-input {
+    font-size: 2.1rem;
+  }
+
+  .key {
+    min-height: 54px;
+  }
+
+  #checkBtn {
+    min-height: 54px;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 860px) {
+  html:not(.is-classroom) .app {
+    max-width: 920px;
+  }
+
+  html:not(.is-classroom) .app #quiz {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: center;
+    gap: 14px 24px;
+  }
+
+  #quiz .progress {
+    grid-column: 1 / -1;
+  }
+
+  html:not(.is-classroom) .app .sum {
+    font-size: 4.8rem;
+  }
+}
+
 /* Less motion: the OS setting, or the pupil's Schoolwijs preference */
 @media (prefers-reduced-motion: reduce) {
   *,
