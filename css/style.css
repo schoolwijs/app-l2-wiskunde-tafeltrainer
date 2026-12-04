@@ -247,7 +247,7 @@ body {
 
 .sum {
   margin: 28px 0;
-  font: 800 clamp(3.2rem, 15vw, 6.5rem)/1.1 var(--sw-font-display);
+  font: 800 min(12vw, 6rem)/1.1 var(--sw-font-display); /* fits 10 × 10 = 100 */
   font-variant-numeric: tabular-nums;
   text-align: center;
   white-space: nowrap;
@@ -369,12 +369,12 @@ body {
 
 /* Digibord (classroom mode): very large sum, the teacher reveals the answer */
 .is-classroom .app {
-  max-width: 1100px;
+  max-width: 1400px;
 }
 
 .is-classroom .sum {
   margin: 48px 0;
-  font-size: clamp(4.5rem, 17vw, 12rem);
+  font-size: min(12.5vw, 12rem);
 }
 
 .board-controls {
@@ -390,8 +390,20 @@ body {
   font-size: 1.5rem;
 }
 
-/* A question fits on a low screen without scrolling. On a wide one, the keypad sits next to the sum. */
-@media (max-height: 820px) {
+/* A digibord or a large screen: everything is bigger, so the last row can read it. */
+@media (min-width: 1800px) and (min-height: 840px) {
+  .app {
+    zoom: 1.5;
+  }
+
+  .is-classroom .sum {
+    font-size: 10.5rem;
+  }
+}
+
+/* A question fits on a low screen without scrolling. On a wide one, the keypad sits next to the sum.
+   A large screen is low too, because everything is bigger there. */
+@media (max-height: 820px), (min-width: 1800px) and (min-height: 840px) {
   .app {
     gap: 8px;
     padding: 10px 16px;
@@ -423,7 +435,7 @@ body {
   }
 }
 
-@media (max-height: 820px) and (min-width: 860px) {
+@media (max-height: 820px) and (min-width: 860px), (min-width: 1800px) and (min-height: 840px) {
   html:not(.is-classroom) .app {
     max-width: 920px;
   }
@@ -440,7 +452,7 @@ body {
   }
 
   html:not(.is-classroom) .app .sum {
-    font-size: 4.8rem;
+    font-size: 4.6rem;
   }
 }
 
