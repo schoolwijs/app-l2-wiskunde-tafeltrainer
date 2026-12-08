@@ -12,16 +12,16 @@
   "modes": ["learner", "classroom"],
   "uses": ["storage"],
   "skills": {
-    "tafel-1": { "label": "Tafel van 1", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-2": { "label": "Tafel van 2", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-3": { "label": "Tafel van 3", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-4": { "label": "Tafel van 4", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-5": { "label": "Tafel van 5", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-6": { "label": "Tafel van 6", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-7": { "label": "Tafel van 7", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-8": { "label": "Tafel van 8", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-9": { "label": "Tafel van 9", "goals": ["wis.bewerkingen.maaltafels"] },
-    "tafel-10": { "label": "Tafel van 10", "goals": ["wis.bewerkingen.maaltafels"] }
+    "tafel-1": { "label": "Tafel van 1", "goals": ["lo:l4-2-2-17"] },
+    "tafel-2": { "label": "Tafel van 2", "goals": ["lo:l4-2-2-17"] },
+    "tafel-3": { "label": "Tafel van 3", "goals": ["lo:l4-2-2-17"] },
+    "tafel-4": { "label": "Tafel van 4", "goals": ["lo:l4-2-2-17"] },
+    "tafel-5": { "label": "Tafel van 5", "goals": ["lo:l4-2-2-17"] },
+    "tafel-6": { "label": "Tafel van 6", "goals": ["lo:l4-2-2-17"] },
+    "tafel-7": { "label": "Tafel van 7", "goals": ["lo:l4-2-2-17"] },
+    "tafel-8": { "label": "Tafel van 8", "goals": ["lo:l4-2-2-17"] },
+    "tafel-9": { "label": "Tafel van 9", "goals": ["lo:l4-2-2-17"] },
+    "tafel-10": { "label": "Tafel van 10", "goals": ["lo:l4-2-2-17"] }
   },
   "errorTypes": {
     "buurtafel": "Buurtafel: het product ernaast (bv. 8 × 3 i.p.v. 7 × 3)",
