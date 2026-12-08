@@ -36,5 +36,5 @@
   "xp": { "perCorrect": 5 },
   "authors": ["Schoolwijs"],
   "license": "CC-BY-NC-4.0",
-  "source": { "repo": "https://github.com/schoolwijs/app-tafeltrainer" }
+  "source": { "repo": "https://github.com/schoolwijs/app-l2-wiskunde-tafeltrainer" }
 }
