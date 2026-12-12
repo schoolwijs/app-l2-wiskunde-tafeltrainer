@@ -1,8 +1,10 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Claude, etc.) that work in `schoolwijs/app-tafeltrainer`.
+Instructions for AI coding agents (Claude, etc.) that work in `schoolwijs/app-rekentrainer`.
 
 ## A worked-out app
+
+The repository is named `app-rekentrainer` because the app will get variants later. Today it is one app: the Tafeltrainer, with the id `tafeltrainer`. The id never changes.
 
 This repository is a worked-out app. It is built on the hero template [`schoolwijs/template-app`](https://github.com/schoolwijs/template-app): it has the layout, the tools and the motor of the template. Makers read it to see how a finished app looks. The org profile of [`schoolwijs/.github`](https://github.com/schoolwijs/.github/blob/main/profile/README.md) says where to start.
 
