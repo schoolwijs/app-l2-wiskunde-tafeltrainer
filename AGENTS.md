@@ -13,6 +13,7 @@ This repository is a worked-out app. It is built on the hero template [`schoolwi
 When you change the app:
 
 - Change only part 3 and the own CSS of block 2b. Part 4 and the block `TEMPLATE-COMPONENTS` come from the template. Update them with `tools/upgrade_motor.mjs`. A change that is good for every app goes to `template-app`, in a pull request there.
+- Keep the look and the flow of the first Tafeltrainer: one calm card, a big sum, a keypad, the tables as tiles, and an explanation at once after a mistake. The upgrade to the template motor changed only the code under it. Do not change what a learner sees without the maker's word.
 - Keep it an example of good work: clear Dutch texts, a good layout on each screen size, and a test for each change of behavior.
 - Keep `sw-keys` in `app/index.html`, `app/schoolwijs.json` and the README the same. `tests/manifest.test.mjs` and `tools/check_app.mjs` check this.
 - Keep the code of part 3 free of the engine. The tests load part 3 on its own.
