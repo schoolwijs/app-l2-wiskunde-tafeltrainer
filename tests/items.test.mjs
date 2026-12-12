@@ -48,6 +48,13 @@ test('the end text names the sums that went wrong, once each, or praises a perfe
   assert.match(EXERCISE.endText({ wrongIds: [] }), /Elke som in één keer goed!/);
 });
 
+test('endText names the tables that went wrong most, not ten sums, after a bad series', () => {
+  const wrongIds = ['7x1', '7x2', '7x3', '6x4', '6x5', '8x6', '9x7'];
+  const text = EXERCISE.endText({ wrongIds });
+  assert.match(text, /Oefen vooral de tafel van 7, 6 en 8\./);
+  assert.doesNotMatch(text, /×/);
+});
+
 test('the pill names the chosen tables, in order', () => {
   assert.equal(tablesLabel(['tafel-7']), 'Tafel van 7');
   assert.equal(tablesLabel(['tafel-10', 'tafel-2', 'tafel-5']), 'Tafels van 2, 5 en 10');

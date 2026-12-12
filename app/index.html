@@ -726,8 +726,15 @@ const EXERCISE = {
   wrongAnswer: (item) => String(item.a * item.b + 1),
   // After a series: the sums to practise again.
   endText(s) {
-    const missed = [...new Set(s.wrongIds)].map((id) => id.replace('x', ' × '));
-    return missed.length ? `<p>Oefen deze nog eens: ${missed.join(', ')}.</p>` : '<p>Elke som in één keer goed!</p>';
+    const ids = [...new Set(s.wrongIds)];
+    if (!ids.length) return '<p>Elke som in één keer goed!</p>';
+    if (ids.length <= 4) return `<p>Oefen deze nog eens: ${ids.map((id) => id.replace('x', ' × ')).join(', ')}.</p>`;
+    // Many sums went wrong: name the tables that need most practice, not ten sums.
+    const count = {};
+    for (const id of ids) count[id.split('x')[0]] = (count[id.split('x')[0]] ?? 0) + 1;
+    const tables = Object.keys(count).sort((x, y) => count[y] - count[x] || x - y).slice(0, 3);
+    const list = tables.length === 1 ? tables[0] : `${tables.slice(0, -1).join(', ')} en ${tables.at(-1)}`;
+    return `<p>Oefen vooral de tafel van ${list}. Kies bij de volgende reeks maar één tafel en neem de tijd voor de uitleg.</p>`;
   },
   milestones: [
     { id: 'eerste-tafel-beheerst', check: (s) => Object.values(s.model).some((m) => m.mastered) },
