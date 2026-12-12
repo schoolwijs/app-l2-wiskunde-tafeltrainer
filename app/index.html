@@ -666,6 +666,8 @@ const EXERCISE = {
   skills: SKILLS,
   skillLabel: (s) => SKILL_LABELS[s],
   layout: 'eigen',
+  // As in the first version: a wrong sum comes back once, in the place of a new sum, so a series always has `aantal` sums.
+  retry: { max: 1, fixed: true },
   header: { progress: (n, max) => { seriesProgress = [n, max]; return `${n} / ${max}`; } },
   // The id is `table`x`factor`, as in the first version of the app. The sum is always `table × factor`.
   makeItem(skill, level, rnd) {
