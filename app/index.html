@@ -456,27 +456,83 @@ html[data-sw-reading='dyslexia'] .question, html[data-sw-reading='dyslexia'] .fe
 /* <<< TEMPLATE-COMPONENTS */
 
 /* 2b. APP-SPECIFIC CSS: put your own styles below, with an app prefix (for example .bl-…) */
-/* The own look of the Tafeltrainer: the greens and the gold of the cover. */
-:root {
-  --app-background: linear-gradient(170deg, #eaf0df, #f8f3df);
-  --app-card: #ffffff;
-  --app-border: #cddcbd;
-  --app-corner: 1.25rem;
-  --app-shadow: 0 .4rem 1.4rem #28543e1c;
-  --app-accent: #2f6149;
-  --app-accent-ink: #ffffff;
-  --app-ink: #1f3a2d;
-  --app-muted: #4a6657;
-  --app-soft: #e1ecd4;
-  --app-font-header: ui-rounded, 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
+/* The look of the first Tafeltrainer: the Schoolwijs style, one calm card, a big sum and a keypad. */
+:root { --app-accent: var(--sw-green); }
+
+/* start: one card with the tables as tiles. The picture is not needed. */
+main.app:has(#start:not([hidden]), #end:not([hidden])) { max-width: 45rem; }
+#start { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; align-content: start; }
+#start .picture { display: none; }
+#start .explanation { overflow: visible; }
+.tt-hint { color: var(--app-muted); }
+#start .choice-group { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
+#start .choice-group .sw-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 4.5rem; padding: .4rem .2rem; font: 800 1.9rem/1 var(--app-font-header); }
+#start .choice-group .sw-tile::before { content: 'tafel van'; margin-bottom: .2rem; color: var(--app-muted); font: 400 .72rem/1.2 var(--app-font); }
+#start .actions .sw-button { width: 100%; min-height: 3.4rem; font-size: 1.1rem; }
+#start .actions { margin-top: .4rem; }
+
+/* practice: one card around the sum and the keypad */
+#practice[data-layout='eigen'] { height: auto; align-self: start; align-content: start; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: .6rem 1.5rem; padding: 1rem 1.25rem; background: var(--app-card); border: 1px solid var(--app-border); border-radius: var(--app-corner); box-shadow: var(--app-shadow); }
+#practice[data-layout='eigen'] > :is(.stage, .panel) { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+#practice[data-layout='eigen'] > .stage { display: grid; place-items: center; container-type: inline-size; }
+.tt-progress { grid-column: 1 / -1; }
+.tt-progress-label { margin: 0 0 .3rem; color: var(--app-muted); font: 700 1rem/1.3 var(--app-font-header); }
+.tt-track { height: .7rem; overflow: hidden; border-radius: 999px; background: var(--app-soft); }
+.tt-bar { width: 0; height: 100%; border-radius: inherit; background: var(--app-accent); transition: width .3s ease; }
+.tt-sum { margin: 0; font: 800 min(5.2rem, 13.5cqw)/1.1 var(--app-font-header); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.tt-op { color: var(--app-muted); font-weight: 700; }
+.tt-unknown { color: var(--sw-gold); }
+.tt-unknown.tt-right { color: var(--sw-green); }
+.tt-unknown.tt-shown { color: var(--sw-deep); }
+
+/* the question is for screen readers, and for the read aloud button when it is on */
+#panel > .question:not(:has(.read-aloud)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#panel .answer { display: grid; gap: .6rem; max-width: 22rem; margin: 0 auto; }
+#panel .answer .row { display: block; }
+.tt-answer-input { text-align: center; font: 800 2.2rem/1.2 var(--app-font-header); padding: .1em; }
+.tt-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.tt-key { min-height: 3.4rem; border: 2px solid var(--app-border); border-radius: 18px; background: var(--app-card); color: var(--app-ink); font: 800 1.6rem/1 var(--app-font-header); cursor: pointer; touch-action: manipulation; }
+.tt-key:hover { border-color: var(--app-accent); }
+.tt-key:active { background: var(--app-soft); }
+.tt-key-wide { grid-column: span 2; }
+.tt-key-erase { color: var(--app-muted); }
+.tt-big { width: 100%; min-height: 3.4rem; font-size: 1.15rem; }
+#practice:has(.feedback) .answer { display: none; }
+#practice:has(.feedback) .stage .tt-sum { margin-bottom: 0; }
+
+/* feedback: a card under the sum, centered, with a wide button */
+#panel .feedback { align-items: center; max-width: 32rem; margin: 0 auto; padding: 1rem; text-align: center; font-size: 1.15rem; }
+#panel .feedback .title:empty { display: none; }
+#panel .feedback .title { font-size: 1.6rem; }
+#panel .feedback .text p { margin: 0; }
+#panel .feedback .next { align-self: stretch; margin-top: .4rem; min-height: 3.4rem; font-size: 1.15rem; }
+.is-classroom #panel .feedback { background: none; padding: 0; }
+.is-classroom #panel .feedback :is(.title, .text) { display: none; }
+.is-classroom .tt-sum { font-size: min(9rem, 13.5cqw); }
+#practice:has(.feedback) .tt-big { display: none; }
+/* the digibord: the sum over the full width, the buttons under it */
+.is-classroom #practice[data-layout='eigen'] { grid-template-columns: minmax(0, 1fr); }
+.is-classroom #panel { display: flex; flex-direction: column; align-items: center; }
+.is-classroom #panel :is(.tt-big, .feedback .next) { width: auto; min-width: 15rem; min-height: 4rem; font-size: 1.4rem; align-self: center; }
+
+/* a phone: the title stays, next to the pill with the tables */
+@media (max-width: 599px) {
+  .header .sw-eyebrow { display: block; }
+  .header .right { flex: 0 1 auto; }
 }
-/* the drawings: the dots in two colors per row, and the card with the sum */
-.tt-dot { stroke: var(--app-ink); stroke-width: 1.5; }
-.tt-row0 { fill: var(--app-accent); }
-.tt-row1 { fill: #e8b04a; }
-.tt-card { fill: var(--app-card); stroke: var(--app-border); stroke-width: 3; }
-.tt-sum { fill: var(--app-ink); font-weight: 800; font-family: var(--app-font-header); }
-.tt-answer { fill: var(--app-accent); }
+
+/* a screen wide enough: the sum left, the keypad right */
+@media (min-width: 800px) {
+  main.app:has(#practice:not([hidden])) { max-width: 58rem; }
+  #practice[data-layout='eigen'] { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
+  #practice[data-layout='eigen'] > .stage { align-self: center; }
+}
+@media (max-height: 700px) {
+  #practice[data-layout='eigen'] { padding: .7rem 1rem; gap: .4rem 1.25rem; }
+  .tt-key, .tt-big, #panel .feedback .next { min-height: 2.8rem; }
+  .tt-keypad, #panel .answer { gap: .4rem; }
+  .tt-answer-input { font-size: 1.7rem; }
+}
 </style>
 </head>
 <body>
@@ -492,7 +548,7 @@ html[data-sw-reading='dyslexia'] .question, html[data-sw-reading='dyslexia'] .fe
       <h1 class="sw-title" id="startTitle">Titel</h1>
       <div id="startText"></div>
       <div class="choices" id="startChoices" role="group" aria-label="Kies"></div>
-      <div class="actions"><button class="sw-button" id="startButton" type="button">Start</button></div>
+      <div class="actions"><button class="sw-button" id="startButton" type="button">Start mijn reeks</button></div>
     </div>
     <div class="sw-card picture" id="startPicture" aria-hidden="true"></div>
   </section>
@@ -520,17 +576,17 @@ html[data-sw-reading='dyslexia'] .question, html[data-sw-reading='dyslexia'] .fe
 {
   "skills": ["tafel-1", "tafel-2", "tafel-3", "tafel-4", "tafel-5", "tafel-6", "tafel-7", "tafel-8", "tafel-9", "tafel-10"],
   "errorTypes": ["buurtafel", "optelling", "omgewisseld", "andere"],
-  "milestones": ["eerste-tafel-beheerst", "drie-tafels-beheerst", "typt-zonder-rooster", "foutloze-vijf"],
-  "settings": ["skills", "aantal", "startNiveau", "voorlezen"]
+  "milestones": ["eerste-tafel-beheerst", "drie-tafels-beheerst", "foutloze-vijf"],
+  "settings": ["skills", "aantal", "voorlezen"]
 }
 </script>
 
 <script type="module">
 /* ============================================================================
-   3. APP-SPECIFIC: the tables of multiplication (maaltafels). Each table is a skill with three levels:
-   1. a dot grid and three choices, 2. the dot grid and a typed answer, 3. a typed answer without the grid, also the other
-   way around (3 × 7). The engine handles adaptivity, repetition, feedback, evidence (leerbewijs), milestones (mijlpalen),
-   classroom mode and the test modes. See README.md.
+   3. APP-SPECIFIC: the tables of multiplication (maaltafels). Each table is a skill. A question is `table × factor`,
+   answered with a typed number on a keypad. After a mistake there is an explanation at once, and the sum comes back later.
+   The look is the look of the first Tafeltrainer: one calm card, a big sum, a keypad (block 2b). The engine handles
+   adaptivity, repetition, evidence (leerbewijs), milestones (mijlpalen), classroom mode and the test modes. See README.md.
    ============================================================================ */
 const TABLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const skillOf = (table) => `tafel-${table}`;
@@ -553,127 +609,127 @@ function classifyError(a, b, response) {
 
 const jumps = (a, b) => Array.from({ length: b }, (_, i) => a * (i + 1)).join(', ');
 
-// A kind, concrete explanation of a wrong answer.
+// A kind, concrete explanation of a wrong answer, in one paragraph.
 function explainMistake(a, b, response, error) {
   const expected = a * b;
   switch (error?.type) {
     case 'buurtafel':
       return error.a !== a
-        ? `<p>Bijna! ${a} × ${b} = ${expected}.</p><p>Jij gaf ${response}. Dat is ${error.a} × ${b}, de buurtafel.</p>`
-        : `<p>Bijna! ${a} × ${b} = ${expected}.</p><p>Jij gaf ${response}. Dat is ${a} × ${error.b}, één stapje ${error.b > b ? 'te ver' : 'te vroeg'} in de tafel van ${a}.</p>`;
+        ? `Bijna! ${a} × ${b} = ${expected}. Jij gaf ${response}. Dat is ${error.a} × ${b}, de buurtafel.`
+        : `Bijna! ${a} × ${b} = ${expected}. Jij gaf ${response}. Dat is ${a} × ${error.b}, één stapje ${error.b > b ? 'te ver' : 'te vroeg'} in de tafel van ${a}.`;
     case 'optelling':
-      return `<p>Kijk goed naar het teken!</p><p>Jij gaf ${response}, dat is ${a} + ${b}. Maar ${a} × ${b} = ${expected}.</p>`;
+      return `Kijk goed naar het teken! Jij gaf ${response}, dat is ${a} + ${b}. Maar ${a} × ${b} = ${expected}.`;
     case 'omgewisseld':
-      return `<p>Bijna! ${a} × ${b} = ${expected}.</p><p>Jij schreef ${response}: de cijfers staan omgewisseld.</p>`;
+      return `Bijna! ${a} × ${b} = ${expected}. Jij schreef ${response}: de cijfers staan omgewisseld.`;
     default:
       return b === 1
-        ? `<p>Nog niet. ${a} × 1 = ${a}.</p><p>Eén keer ${a} is gewoon ${a}.</p>`
-        : `<p>Nog niet. ${a} × ${b} = ${expected}.</p><p>Tel maar mee in sprongen van ${a}: ${jumps(a, b)}.</p>`;
+        ? `Nog niet. ${a} × 1 = ${a}: één keer ${a} is gewoon ${a}.`
+        : `Nog niet. ${a} × ${b} = ${expected}. Tel maar mee in sprongen van ${a}: ${jumps(a, b)}.`;
   }
 }
 
-// A tip for the second chance. It never gives the answer away.
-function hintFor(a, b, error) {
-  switch (error?.type) {
-    case 'buurtafel': return `Dat antwoord hoort bij een andere som. Tel nog eens in sprongen van ${a}, ${b} keer.`;
-    case 'optelling': return `Kijk naar het teken: × is niet +. Tel in sprongen van ${a}, ${b} keer.`;
-    case 'omgewisseld': return 'Staan de cijfers van je antwoord in de goede volgorde? Kijk nog eens.';
-    default: return b === 1 ? 'Een som met × 1: wat gebeurt er met het getal?' : `Tel in sprongen van ${a}. Waar kom je na ${b} sprongen?`;
-  }
-}
+const tablesLabel = (skills) => {
+  const tables = TABLES.filter((t) => skills.includes(skillOf(t)));
+  return tables.length === 1 ? `Tafel van ${tables[0]}` : `Tafels van ${tables.slice(0, -1).join(', ')} en ${tables.at(-1)}`;
+};
 
-// The wrong choices at level 1: first the neighbouring sum (the mistake that learners make most), then added instead of
-// multiplied, then fillers. Always two different numbers, never the answer. The same for the same sum (no randomness).
-function wrongChoices(a, b) {
-  const answer = a * b;
-  const near = [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]].filter(([x, y]) => x >= 1 && y >= 1).map(([x, y]) => x * y);
-  const swapped = Number([...String(answer)].reverse().join(''));
-  const candidates = [near[(a * 3 + b) % near.length], a + b, swapped, ...near, answer + 1, answer + 2, answer + 10, answer - 1];
-  return [...new Set(candidates)].filter((x) => x > 0 && x !== answer).slice(0, 2);
-}
+// The progress of the series. The engine gives it through EXERCISE.header.progress, just before it calls show().
+let seriesProgress = [1, 10];
 
-// The picture of a × b: b rows of a dots, in groups of five. The rows have two colors, to count them by row.
-function grid(a, b) {
-  const cell = 26, gap = 12, pad = 10;
-  const x = (i) => pad + i * cell + Math.floor(i / 5) * gap;
-  const width = x(a - 1) + cell + pad, height = x(b - 1) + cell + pad;
-  const dots = Array.from({ length: b }, (_, row) => Array.from({ length: a }, (_, col) =>
-    `<circle class="tt-dot tt-row${row % 2}" cx="${x(col) + cell / 2}" cy="${x(row) + cell / 2}" r="${cell * .4}"/>`).join('')).join('');
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${b} rijen van ${a}">${dots}</svg>`;
-}
+const sumHtml = (a, b) => `<p class="tt-sum" aria-hidden="true"><span>${a}</span> <span class="tt-op">×</span> <span>${b}</span> <span class="tt-op">=</span> <span class="tt-unknown">?</span></p>`;
 
-// A card with the sum. The answer shows when it is given, else a question mark.
-const card = (a, b, answer) => `<svg viewBox="0 0 280 150" role="img" aria-label="${a} keer ${b}"><rect class="tt-card" x="6" y="6" width="268" height="138" rx="26"/><text class="tt-sum" x="140" y="92" font-size="52" text-anchor="middle">${a} × ${b} = <tspan class="tt-answer">${answer ?? '?'}</tspan></text></svg>`;
+// The keypad: it types into the answer field. A physical keyboard works too.
+function keypad(input, check) {
+  const pad = document.createElement('div'); pad.className = 'tt-keypad';
+  pad.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="tt-key" type="button" data-key="${n}">${n}</button>`).join('')
+    + '<button class="tt-key tt-key-wide" type="button" data-key="0">0</button>'
+    + '<button class="tt-key tt-key-erase" type="button" data-key="erase" aria-label="Wis één cijfer">⌫</button>';
+  pad.addEventListener('click', (e) => {
+    const key = e.target.closest('[data-key]')?.dataset.key;
+    if (!key) return;
+    if (key === 'erase') input.value = input.value.slice(0, -1);
+    else if (input.value.length < 3) input.value += key;
+    check();
+    input.focus({ preventScroll: true });
+  });
+  return pad;
+}
 
 const EXERCISE = {
-  title: 'Tafeltrainer',
+  title: 'Welke tafels wil je oefenen?',
   eyebrow: 'Tafeltrainer',
-  intro: '<p>Oefen de maaltafels in korte reeksen, zonder tijdsdruk. Fout? Dan krijg je eerst een tip.</p>',
+  intro: '<p class="tt-hint">Tik op één of meer tafels.</p>',
   choices: [
-    { setting: 'skills', label: 'Welke tafels oefen je?', multiple: true, options: TABLES.map((t) => ({ value: skillOf(t), label: String(t) })) },
+    { setting: 'skills', multiple: true, options: TABLES.map((t) => ({ value: skillOf(t), label: String(t) })) },
   ],
   defaults: { skills: DEFAULT_SKILLS, aantal: 10 },
   skills: SKILLS,
-  levels: 3,
   skillLabel: (s) => SKILL_LABELS[s],
-  header: { level: (n, max) => '★'.repeat(n) + '☆'.repeat(max - n) },
-  startPicture: () => card(3, 4, 12),
-  // A worked example for each new level of a table: the table with factor 3 (levels 1 and 2) or 4 (level 3).
-  example(skill, level) {
-    const t = Number(skill.slice(6));
-    if (level === 1) {
-      return { stage: grid(t, 3), html: `<div class="example"><strong>Zo vind je ${t} × 3</strong><ol><li>Kijk naar het rooster: 3 rijen van ${t}.</li><li>Tel in sprongen van ${t}: ${jumps(t, 3)}.</li><li>Het antwoord is <strong>${t * 3}</strong>. Tik op dat getal.</li></ol></div>` };
-    }
-    if (level === 2) {
-      return { stage: grid(t, 4), html: `<div class="example"><strong>Nu typ je het antwoord</strong><ol><li>Het rooster helpt je tellen: 4 rijen van ${t}.</li><li>Tel in sprongen van ${t}: ${jumps(t, 4)}.</li><li>Typ <strong>${t * 4}</strong> en druk op Controleer.</li></ol></div>` };
-    }
-    return { stage: card(4, t), html: `<div class="example"><strong>Nu zonder rooster</strong><ol><li>Soms staat de tafel achteraan: 4 × ${t} is hetzelfde als ${t} × 4.</li><li>Tel in sprongen van ${t}: ${jumps(t, 4)}.</li><li>Typ <strong>${t * 4}</strong> en druk op Controleer.</li></ol></div>` };
-  },
-  // The id holds everything: level, table, factor and whether the sum is the other way around (level 3 only).
+  layout: 'eigen',
+  header: { progress: (n, max) => { seriesProgress = [n, max]; return `${n} / ${max}`; } },
+  // The id is `table`x`factor`, as in the first version of the app. The sum is always `table × factor`.
   makeItem(skill, level, rnd) {
-    const table = Number(skill.slice(6)), factor = 1 + Math.floor(rnd() * 10), flip = level === 3 && rnd() < 0.5 ? 1 : 0;
-    return this.itemFromId(`t${level}-${table}-${factor}-${flip}`);
+    return this.itemFromId(`${Number(skill.slice(6))}x${1 + Math.floor(rnd() * 10)}`);
   },
   itemFromId(id) {
-    const m = /^t([123])-(\d+)-(\d+)-([01])$/.exec(id);
+    const m = /^(\d+)x(\d+)$/.exec(id);
     if (!m) return null;
-    const level = Number(m[1]), table = Number(m[2]), factor = Number(m[3]), flip = m[4] === '1';
-    if (!TABLES.includes(table) || factor < 1 || factor > 10 || (flip && level < 3)) return null;
-    const [a, b] = flip ? [factor, table] : [table, factor];
-    return { id, skill: skillOf(table), level, a, b, correct: String(table * factor) };
+    const table = Number(m[1]), factor = Number(m[2]);
+    if (!TABLES.includes(table) || factor < 1 || factor > 10) return null;
+    return { id, skill: skillOf(table), a: table, b: factor, correct: String(table * factor) };
   },
-  show(item, { stage, panel, ui, answer, previous }) {
-    stage.innerHTML = item.level === 3 ? card(item.a, item.b) : grid(item.a, item.b);
+  show(item, { stage, panel, ui, answer, classroom, settings }) {
+    const [n, max] = seriesProgress;
+    // The progress sits over the whole card, so it is a child of #practice, not of the stage.
+    const practice = stage.parentElement;
+    practice.querySelector('.tt-progress')?.remove();
+    practice.insertAdjacentHTML('afterbegin', `<div class="tt-progress"><p class="tt-progress-label">Vraag ${n} van ${max}</p><div class="tt-track" aria-hidden="true"><div class="tt-bar" style="width:${((n - 1) / max) * 100}%"></div></div></div>`);
+    const pill = document.getElementById('progress'); // the header pill holds the tables, as before
+    pill.replaceChildren(tablesLabel(settings.skills)); pill.hidden = false;
+    stage.innerHTML = sumHtml(item.a, item.b);
     ui.question(panel, `Hoeveel is ${item.a} × ${item.b}?`);
-    if (item.level === 1) {
-      const options = [item.a * item.b, ...wrongChoices(item.a, item.b)].sort((x, y) => x - y).map(String);
-      ui.choices(panel, options, answer, { start: previous });
-    } else {
-      ui.input(panel, { label: 'Jouw antwoord', inputmode: 'numeric', placeholder: 'Typ het antwoord' }, answer);
+    if (classroom) {
+      // The digibord: the whole class thinks along, and the teacher shows the answer.
+      const reveal = document.createElement('button'); reveal.type = 'button'; reveal.className = 'sw-button tt-big';
+      reveal.textContent = 'Toon antwoord';
+      reveal.addEventListener('click', () => answer(item.correct, reveal));
+      panel.append(reveal);
+      return;
     }
+    const form = ui.input(panel, { label: 'Jouw antwoord', inputmode: 'none' }, answer);
+    const input = form.querySelector('input'), button = form.querySelector('button');
+    input.maxLength = 3; input.classList.add('tt-answer-input'); input.removeAttribute('placeholder');
+    button.classList.add('tt-big'); button.disabled = true;
+    const check = () => { input.value = input.value.replace(/\D/g, '').slice(0, 3); button.disabled = input.value === ''; };
+    input.addEventListener('input', check);
+    form.querySelector('.row').after(keypad(input, check));
+    form.append(button);
   },
-  // Pure: no DOM. A tip for the second chance, an explanation after a mistake. Level 1 also explains a correct answer the
-  // first 2 times, because a learner can guess between three numbers.
+  // Pure: no DOM. A wrong answer gets its explanation at once. A correct answer gets a short praise, and waits for Volgende.
   assess(item, response) {
-    const { a, b } = item, expected = a * b, given = Number(String(response).trim());
-    if (given === expected) {
-      return { correct: true, explanation: `<p>Juist: ${a} × ${b} = ${expected}.</p>${b > 1 ? `<p>In sprongen van ${a}: ${jumps(a, b)}.</p>` : ''}`, read: item.level === 1 ? 'first' : false };
-    }
+    const { a, b } = item, given = Number(String(response).trim());
+    if (given === a * b) return { correct: true, title: 'Helemaal goed!', explanation: '', read: true };
     const error = classifyError(a, b, given);
-    return { correct: false, errorType: error.type, hint: hintFor(a, b, error), explanation: explainMistake(a, b, given, error) };
+    return { correct: false, errorType: error.type, title: '', explanation: `<p>${explainMistake(a, b, given, error)}</p>` };
   },
-  // After the final answer at level 3, the card shows the answer.
-  afterAnswer(item, response, verdict, { stage }) {
-    const slot = stage.querySelector('.tt-answer');
-    if (slot) slot.textContent = item.correct;
+  // After the answer, the sum shows the answer, and the bar has moved on.
+  afterAnswer(item, response, verdict, { stage, correct }) {
+    const unknown = stage.querySelector('.tt-unknown');
+    if (unknown) { unknown.textContent = item.correct; unknown.classList.add(correct ? 'tt-right' : 'tt-shown'); }
+    const bar = stage.parentElement.querySelector('.tt-bar');
+    if (bar) bar.style.width = `${(seriesProgress[0] / seriesProgress[1]) * 100}%`;
   },
-  // For the automatic test: a correct answer, and the neighbouring sum, which is also one of the choices at level 1.
+  // For the automatic test: a correct answer, and the sum next to it (a wrong answer of type buurtafel).
   correctAnswer: (item) => item.correct,
-  wrongAnswer: (item) => String(wrongChoices(item.a, item.b)[0]),
+  wrongAnswer: (item) => String(item.a * item.b + 1),
+  // After a series: the sums to practise again.
+  endText(s) {
+    const missed = [...new Set(s.wrongIds)].map((id) => id.replace('x', ' × '));
+    return missed.length ? `<p>Oefen deze nog eens: ${missed.join(', ')}.</p>` : '<p>Elke som in één keer goed!</p>';
+  },
   milestones: [
     { id: 'eerste-tafel-beheerst', check: (s) => Object.values(s.model).some((m) => m.mastered) },
     { id: 'drie-tafels-beheerst', check: (s) => Object.values(s.model).filter((m) => m.mastered).length >= 3 },
-    { id: 'typt-zonder-rooster', check: (s) => Object.values(s.model).some((m) => m.level >= 3) },
     { id: 'foutloze-vijf', check: (s) => s.correctStreak >= 5 },
   ],
 };

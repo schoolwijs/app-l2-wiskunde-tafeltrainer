@@ -3,7 +3,7 @@
   "id": "tafeltrainer",
   "title": "Tafeltrainer",
   "summary": "Oefen je maaltafels in korte reeksen, met uitleg bij elke fout.",
-  "description": "Korte oefenreeksen op de maaltafels van 1 tot 10, zonder tijdsdruk. Elke tafel heeft drie niveaus: een rooster met drie keuzes, zelf typen met het rooster, en zelf typen zonder rooster, ook omgekeerd (3 × 7). Na elke fout krijgt de leerling eerst een tip en daarna vriendelijke uitleg: had je de buurtafel, telde je op in plaats van te vermenigvuldigen, of wisselde je de cijfers om? De leerkracht kiest bij het toewijzen welke tafels, hoeveel vragen en het startniveau. Op het digibord toont de app de sommen groot, om klassikaal te oefenen.",
+  "description": "Korte oefenreeksen op de maaltafels van 1 tot 10, zonder tijdsdruk. De leerling typt het antwoord op een eigen toetsenbord. Na elke fout krijgt ze meteen vriendelijke uitleg: had je de buurtafel, telde je op in plaats van te vermenigvuldigen, of wisselde je de cijfers om? Een som die fout ging, komt later in de reeks terug. De leerkracht kiest bij het toewijzen welke tafels en hoeveel vragen. Op het digibord toont de app de sommen groot, om klassikaal te oefenen.",
   "cover": "cover.svg",
   "languages": [
     "nl"
@@ -95,7 +95,6 @@
   "milestones": {
     "eerste-tafel-beheerst": "Beheerst een hele tafel",
     "drie-tafels-beheerst": "Beheerst drie tafels",
-    "typt-zonder-rooster": "Typt het antwoord zonder rooster",
     "foutloze-vijf": "Vijf keer na elkaar juist"
   },
   "settings": {
@@ -158,13 +157,6 @@
       "min": 5,
       "max": 30,
       "default": 10
-    },
-    "startNiveau": {
-      "type": "integer",
-      "label": "Startniveau (1 = makkelijk)",
-      "min": 1,
-      "max": 3,
-      "default": 1
     },
     "voorlezen": {
       "type": "boolean",
