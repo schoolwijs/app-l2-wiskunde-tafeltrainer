@@ -1,0 +1,31 @@
+# AGENTS.md
+
+Instructions for AI coding agents (Claude, etc.) that work in `schoolwijs/app-rekentrainer`.
+
+## A worked-out app
+
+The repository is named `app-rekentrainer` because the app will get variants later. Today it is one app: the Tafeltrainer, with the id `tafeltrainer`. The id never changes.
+
+This repository is a worked-out app. It is built on the hero template [`schoolwijs/template-app`](https://github.com/schoolwijs/template-app): it has the layout, the tools and the motor of the template. Makers read it to see how a finished app looks. The org profile of [`schoolwijs/.github`](https://github.com/schoolwijs/.github/blob/main/profile/README.md) says where to start.
+
+`app/index.html` has the four parts of the template. Part 3 (`EXERCISE`) is the Tafeltrainer. The rest is the motor.
+
+When you change the app:
+
+- Change only part 3 and the own CSS of block 2b. Part 4 and the block `TEMPLATE-COMPONENTS` come from the template. Update them with `tools/upgrade_motor.mjs`. A change that is good for every app goes to `template-app`, in a pull request there.
+- Keep it an example of good work: clear Dutch texts, a good layout on each screen size, and a test for each change of behavior.
+- Keep `sw-keys` in `app/index.html`, `app/schoolwijs.json` and the README the same. `tests/manifest.test.mjs` and `tools/check_app.mjs` check this.
+- Keep the code of part 3 free of the engine. The tests load part 3 on its own.
+
+## Checks
+
+Run these before each commit. They need Node 22 or later, and Google Chrome for the second one.
+
+- `node --test` runs the tests of part 3.
+- `node tools/check_app.mjs app` runs `check.mjs` of Schoolwijs and plays every screen in Chrome. Do not put `check.mjs` in the repository.
+
+Each push to `main` makes a release with `tafeltrainer.zip`, with the shared workflow in `.github/workflows/schoolwijs.yml`. Schoolwijs trusts this repository, so a new version goes live at once.
+
+## Language, style and commits
+
+Follow `AGENTS.md` of [`schoolwijs/platform`](https://github.com/schoolwijs/platform) and of `schoolwijs/template-app`. The Dutch words and their names in the code are in `docs/glossary.md`. Work on a branch and open a pull request.
