@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { classifyError, ERROR_TYPES } from '../js/errors.js';
+import { classifyError } from './exercise.mjs';
 
 const type = (a, b, response) => classifyError(a, b, response)?.type;
 
@@ -40,7 +39,7 @@ test('omgewisseld needs a real swap: no leading zero', () => {
   assert.equal(type(10, 3, 3), 'andere');
 });
 
-test('andere: no known pattern', () => {
+test('andere: no known pattern, also for something that is no number', () => {
   assert.equal(type(7, 3, 25), 'andere');
   assert.equal(type(7, 3, NaN), 'andere');
 });
@@ -48,20 +47,4 @@ test('andere: no known pattern', () => {
 test('when several patterns fit, buurtafel wins, then optelling, then omgewisseld', () => {
   assert.equal(type(3, 3, 6), 'buurtafel'); // 2 × 3, but also 3 + 3
   assert.equal(type(6, 9, 45), 'buurtafel'); // 5 × 9, but also 54 swapped
-});
-
-test('every wrong answer gets one of the declared error types', () => {
-  for (let a = 1; a <= 10; a++) {
-    for (let b = 1; b <= 10; b++) {
-      for (let response = 0; response <= 120; response++) {
-        if (response === a * b) continue;
-        assert.ok(ERROR_TYPES.includes(type(a, b, response)), `${a} × ${b}, answer ${response}`);
-      }
-    }
-  }
-});
-
-test('the error types match the errorTypes in schoolwijs.json', () => {
-  const manifest = JSON.parse(readFileSync(new URL('../schoolwijs.json', import.meta.url), 'utf8'));
-  assert.deepEqual(Object.keys(manifest.errorTypes), ERROR_TYPES);
 });

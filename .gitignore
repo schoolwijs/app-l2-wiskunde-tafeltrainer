@@ -1,0 +1,4 @@
+.check/
+.check-*/
+.DS_Store
+check.mjs
