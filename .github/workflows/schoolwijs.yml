@@ -1,0 +1,9 @@
+# Schoolwijs: controleert de app bij elke push, en maakt een release bij elke push naar main.
+# De workflow zelf staat in schoolwijs/.github. Zie "De app staat op GitHub" in https://www.schoolwijs.be/llms.txt.
+name: Schoolwijs
+on: push
+jobs:
+  app:
+    uses: schoolwijs/.github/.github/workflows/app-release.yml@main
+    permissions:
+      contents: write
