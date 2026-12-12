@@ -2,50 +2,42 @@
 
 Oefen de maaltafels van 1 tot 10 in korte reeksen, zonder tijdsdruk. Voor het 2de tot 4de leerjaar (7 tot 10 jaar).
 
-1. **Kies je tafels**: tik op één of meer tafels en druk op *Start mijn reeks*.
-2. **Beantwoord de som**: typ je antwoord met het grote cijferklavier (of met je toetsenbord) en druk op
-   *Controleer*.
-3. **Meteen feedback**: bij een fout legt de app vriendelijk uit wat er waarschijnlijk gebeurde, bv.
-   "Bijna! 7 × 3 = 21. Jij gaf 24 — dat is 8 × 3, de buurtafel."
-   De som komt na drie andere terug, en ook vroeg in de volgende reeks.
-4. **Resultaat**: je score en de sommen die je nog eens kunt oefenen.
+![De Tafeltrainer op een Chromebook](screenshot.png)
 
-Op het digibord (modus `classroom`) toont de app de som heel groot, zonder invoer. De leerkracht klikt op
-*Toon antwoord* en *Volgende*.
+Dit is een uitgewerkte app van [Schoolwijs](https://www.schoolwijs.be), gebouwd op het hero-sjabloon
+[`template-app`](https://github.com/schoolwijs/template-app). De motor van het sjabloon regelt het adaptieve oefenen. Deze repo
+levert enkel de leerstof: de tien tafels, de sommen en de uitleg bij fouten.
 
-## Standalone openen
+## Zo oefent een leerling
 
-De app is gewone HTML, CSS en JavaScript (ES-modules), zonder build-stap of dependencies. Browsers laden ES-modules
-niet vanaf `file://`, dus start een lokale webserver:
+1. **Kies je tafels**: tik op één of meer tafels en druk op *Start*. De leerkracht kan de tafels, het aantal vragen en het
+   startniveau ook vooraf kiezen bij het toewijzen.
+2. **Beantwoord de som.** Elke tafel heeft drie niveaus:
+   - **Niveau 1**: een rooster van stippen en drie keuzes.
+   - **Niveau 2**: hetzelfde rooster, maar de leerling typt het antwoord.
+   - **Niveau 3**: een getypt antwoord zonder rooster, ook omgekeerd (3 × 7 bij de tafel van 7).
+3. **Fout?** Dan krijgt de leerling eerst een tip, zonder het antwoord. Daarna kan de leerling het nog eens proberen. Pas
+   na de tweede poging volgt de uitleg, bv. "Bijna! 7 × 3 = 21. Jij gaf 24. Dat is 8 × 3, de buurtafel." Een foute som komt na drie
+   andere vragen terug, en vroeg in de volgende reeks.
+4. **Resultaat**: de score, de niveaus per tafel en de mijlpalen.
 
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000
-```
+Een nieuw niveau begint met een uitgewerkt voorbeeld. Een leerling die twee keer juist antwoordt, gaat een niveau omhoog.
+Na drie juiste antwoorden op niveau 3 beheerst de leerling de tafel.
 
-Standalone gelden de standaardinstellingen: tafels 2, 3, 4 en 5 en reeksen van 10 vragen. De laatst gekozen tafels
-worden onthouden in `localStorage`.
+Op het digibord (modus `classroom`) is alles groter, geeft de app geen XP en gaat ze niet zelf verder naar de volgende vraag.
+Een leerkracht die de app probeert, kan met **Verkennen** een tafel, een niveau en een scherm kiezen.
 
 ## Op Schoolwijs
 
-Deze app is een minisite voor het Schoolwijs-platform (manifest: [`schoolwijs.json`](schoolwijs.json)). Ze laadt de
-SDK (`/_sdk/v1.js`) en de UI-kit (`/_sdk/v1/theme.css`) als ze er zijn. Zonder die bestanden werkt alles gewoon,
-met een eigen terugvalstijl in `css/style.css`.
+Het manifest staat in [`app/schoolwijs.json`](app/schoolwijs.json).
 
-| Primitive | Gebruik |
+| Wat | Waarde |
 |---|---|
-| `Schoolwijs.connect()`, `sw.ready()` | verbinden en het laadscherm van de speler verbergen |
-| `context.settings` | `tables` (welke tafels) en `count` (aantal vragen, 5–30) uit de toewijzing |
-| `context.assignment` | bij een toewijzing koos de leerkracht de tafels al: de app slaat de tafelkeuze over |
-| `context.mode` | `classroom`: digibordweergave zonder invoer en zonder XP |
-| `context.learner.alias` | de voornaam op de resultaatkaart |
-| `evidence.answer()` | per vraag: item (`7x3`), vaardigheid (`tafel-7`), juist/fout, antwoord, verwacht antwoord, fouttype en bedenktijd |
-| `reward.xp` | de XP die de speler toekent, getoond als "+5 XP" (verborgen als het 0 is) |
-| `progress()` | "Vraag 3 van 10" in de voortgangsbalk van de speler |
-| `evidence.complete()` | einde van de reeks, met score en maximum |
-| `storage` | de laatst gekozen tafels en de sommen die fout gingen, via de `localStorage`-shim van de SDK |
+| Vaardigheden | `tafel-1` tot en met `tafel-10`, elk met het onderwijsdoel `lo:l4-2-2-17` |
+| Instellingen | `skills` (welke tafels), `aantal` (nieuwe vragen, 5–30), `startNiveau` (1–3) en `voorlezen` |
+| Mijlpalen | een hele tafel beheersen, drie tafels beheersen, typen zonder rooster en vijf keer na elkaar juist |
 
-**Fouttypes** (`errorTypes` in het manifest), bepaald door `js/errors.js`:
+**Fouttypes** (`errorTypes` in het manifest), bepaald door `classifyError` in `app/index.html`:
 
 | Code | Betekenis | Voorbeeld bij 7 × 3 = 21 |
 |---|---|---|
@@ -59,20 +51,38 @@ Past een antwoord bij meer dan één patroon, dan wint het eerste uit deze lijst
 ## Code
 
 ```
-index.html          schermen: tafels kiezen, vraag, feedback, resultaat
-css/style.css       terugvalstijl (zelfde tokens als de Schoolwijs UI-kit) en lay-out
-js/app.js           schermen, cijferklavier en de koppeling met de SDK
-js/quiz.js          reeksen maken (puur, getest)
-js/errors.js        fouttypes bepalen (puur, getest)
-js/feedback.js      uitleg bij een fout (puur, getest)
-tests/              node --test, zonder dependencies
+app/index.html         de app: deel 3 is de Tafeltrainer, de rest is de motor van het sjabloon
+app/schoolwijs.json    het manifest
+app/cover.svg          de afbeelding op de kaart in de bibliotheek
+tests/                 node --test, op de code van deel 3
+tools/                 de controles en de upgrade van de motor, van het sjabloon
+docs/glossary.md       de Nederlandse woorden met hun namen in de code
 ```
 
-Tests draaien:
+`app/index.html` heeft vier delen, zoals het sjabloon: de stijl van Schoolwijs, de lay-out, de leerstof (`EXERCISE`) en de
+motor. Pas enkel de leerstof en de eigen stijl (blok 2b) aan. Is iets een verbetering voor elke app, stel het dan voor in
+`template-app`.
 
-```bash
-node --test
+## Controleren
+
+Je hebt Node 22 of later en Google Chrome nodig.
+
+```sh
+node --test                           # de tests van de leerstof
+node tools/check_app.mjs app          # check.mjs van Schoolwijs en de test van elk scherm in Chrome
 ```
+
+Bij elke push controleert en publiceert de workflow in `.github/workflows/schoolwijs.yml` de app. Schoolwijs vertrouwt deze
+repository: een nieuwe release gaat meteen live.
+
+## Een nieuwe versie van het sjabloon
+
+```sh
+git clone https://github.com/schoolwijs/template-app ../template-app
+node tools/upgrade_motor.mjs ../template-app/app app
+```
+
+Het script vervangt de motor en de componenten. De leerstof blijft zoals ze was. Draai daarna de controles.
 
 ## Licentie
 
