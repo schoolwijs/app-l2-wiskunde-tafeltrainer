@@ -5,27 +5,25 @@ Oefen de maaltafels van 1 tot 10 in korte reeksen, zonder tijdsdruk. Voor het 2d
 ![De Tafeltrainer op een Chromebook](screenshot.png)
 
 Dit is een uitgewerkte app van [Schoolwijs](https://www.schoolwijs.be), gebouwd op het hero-sjabloon
-[`template-app`](https://github.com/schoolwijs/template-app). De motor van het sjabloon regelt het adaptieve oefenen. Deze repo
-levert enkel de leerstof: de tien tafels, de sommen en de uitleg bij fouten.
+[`template-app`](https://github.com/schoolwijs/template-app). De motor van het sjabloon regelt de reeks, het terugbrengen van foute sommen en het leerbewijs. Deze repo
+levert de leerstof, de uitleg bij fouten en het uiterlijk: een rustige kaart met een grote som en een toetsenbord.
 
 ## Zo oefent een leerling
 
-1. **Kies je tafels**: tik op één of meer tafels en druk op *Start*. De leerkracht kan de tafels, het aantal vragen en het
-   startniveau ook vooraf kiezen bij het toewijzen.
-2. **Beantwoord de som.** Elke tafel heeft drie niveaus:
-   - **Niveau 1**: een rooster van stippen en drie keuzes.
-   - **Niveau 2**: hetzelfde rooster, maar de leerling typt het antwoord.
-   - **Niveau 3**: een getypt antwoord zonder rooster, ook omgekeerd (3 × 7 bij de tafel van 7).
-3. **Fout?** Dan krijgt de leerling eerst een tip, zonder het antwoord. Daarna kan de leerling het nog eens proberen. Pas
-   na de tweede poging volgt de uitleg, bv. "Bijna! 7 × 3 = 21. Jij gaf 24. Dat is 8 × 3, de buurtafel." Een foute som komt na drie
-   andere vragen terug, en vroeg in de volgende reeks.
-4. **Resultaat**: de score, de niveaus per tafel en de mijlpalen.
+1. **Kies je tafels**: tik op één of meer tafels en druk op *Start mijn reeks*. De leerkracht kan de tafels en het aantal
+   vragen ook vooraf kiezen bij het toewijzen.
+2. **Beantwoord de som.** De som staat groot in beeld. De leerling typt het antwoord op het toetsenbord van de app, of op een
+   gewoon toetsenbord, en drukt op *Controleer*.
+3. **Meteen feedback.** Is het antwoord juist, dan staat er *Helemaal goed!*. Is het fout, dan volgt een vriendelijke uitleg, bv.
+   "Bijna! 7 × 3 = 21. Jij gaf 24. Dat is 8 × 3, de buurtafel." Een foute som komt na drie andere vragen terug, en vroeg in
+   de volgende reeks.
+4. **Resultaat**: de score en de sommen om nog eens te oefenen.
 
-Een nieuw niveau begint met een uitgewerkt voorbeeld. Een leerling die twee keer juist antwoordt, gaat een niveau omhoog.
-Na drie juiste antwoorden op niveau 3 beheerst de leerling de tafel.
+Een tafel is beheerst na drie juiste antwoorden op rij.
 
-Op het digibord (modus `classroom`) is alles groter, geeft de app geen XP en gaat ze niet zelf verder naar de volgende vraag.
-Een leerkracht die de app probeert, kan met **Verkennen** een tafel, een niveau en een scherm kiezen.
+Op het digibord (modus `classroom`) staat de som nog groter. De leerkracht toont het antwoord met *Toon antwoord* en gaat
+met *Volgende* naar de volgende som.
+Een leerkracht die de app probeert, kan met **Verkennen** een tafel en een scherm kiezen.
 
 ## Op Schoolwijs
 
@@ -34,8 +32,8 @@ Het manifest staat in [`app/schoolwijs.json`](app/schoolwijs.json).
 | Wat | Waarde |
 |---|---|
 | Vaardigheden | `tafel-1` tot en met `tafel-10`, elk met het onderwijsdoel `lo:l4-2-2-17` |
-| Instellingen | `skills` (welke tafels), `aantal` (nieuwe vragen, 5–30), `startNiveau` (1–3) en `voorlezen` |
-| Mijlpalen | een hele tafel beheersen, drie tafels beheersen, typen zonder rooster en vijf keer na elkaar juist |
+| Instellingen | `skills` (welke tafels), `aantal` (nieuwe vragen, 5–30) en `voorlezen` |
+| Mijlpalen | een hele tafel beheersen, drie tafels beheersen en vijf keer na elkaar juist |
 
 **Fouttypes** (`errorTypes` in het manifest), bepaald door `classifyError` in `app/index.html`:
 
