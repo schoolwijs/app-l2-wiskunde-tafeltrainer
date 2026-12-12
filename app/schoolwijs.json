@@ -3,25 +3,88 @@
   "id": "tafeltrainer",
   "title": "Tafeltrainer",
   "summary": "Oefen je maaltafels in korte reeksen, met uitleg bij elke fout.",
-  "description": "Korte oefenreeksen op de maaltafels van 1 tot 10, zonder tijdsdruk. Na elke vraag krijgt de leerling meteen vriendelijke uitleg: had je de buurtafel, telde je op in plaats van te vermenigvuldigen, of wisselde je de cijfers om? De leerkracht kiest bij het toewijzen welke tafels en hoeveel vragen. Op het digibord toont de app de sommen groot, om klassikaal te oefenen.",
+  "description": "Korte oefenreeksen op de maaltafels van 1 tot 10, zonder tijdsdruk. Elke tafel heeft drie niveaus: een rooster met drie keuzes, zelf typen met het rooster, en zelf typen zonder rooster, ook omgekeerd (3 × 7). Na elke fout krijgt de leerling eerst een tip en daarna vriendelijke uitleg: had je de buurtafel, telde je op in plaats van te vermenigvuldigen, of wisselde je de cijfers om? De leerkracht kiest bij het toewijzen welke tafels, hoeveel vragen en het startniveau. Op het digibord toont de app de sommen groot, om klassikaal te oefenen.",
   "cover": "cover.svg",
-  "languages": ["nl"],
-  "grades": ["2", "3", "4"],
-  "subjects": ["wiskunde"],
+  "languages": [
+    "nl"
+  ],
+  "grades": [
+    "2",
+    "3",
+    "4"
+  ],
+  "subjects": [
+    "wiskunde"
+  ],
   "duration": "5-10 min",
-  "modes": ["learner", "classroom"],
-  "uses": ["storage"],
+  "modes": [
+    "learner",
+    "classroom"
+  ],
+  "uses": [
+    "storage"
+  ],
   "skills": {
-    "tafel-1": { "label": "Tafel van 1", "goals": ["lo:l4-2-2-17"] },
-    "tafel-2": { "label": "Tafel van 2", "goals": ["lo:l4-2-2-17"] },
-    "tafel-3": { "label": "Tafel van 3", "goals": ["lo:l4-2-2-17"] },
-    "tafel-4": { "label": "Tafel van 4", "goals": ["lo:l4-2-2-17"] },
-    "tafel-5": { "label": "Tafel van 5", "goals": ["lo:l4-2-2-17"] },
-    "tafel-6": { "label": "Tafel van 6", "goals": ["lo:l4-2-2-17"] },
-    "tafel-7": { "label": "Tafel van 7", "goals": ["lo:l4-2-2-17"] },
-    "tafel-8": { "label": "Tafel van 8", "goals": ["lo:l4-2-2-17"] },
-    "tafel-9": { "label": "Tafel van 9", "goals": ["lo:l4-2-2-17"] },
-    "tafel-10": { "label": "Tafel van 10", "goals": ["lo:l4-2-2-17"] }
+    "tafel-1": {
+      "label": "Tafel van 1",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-2": {
+      "label": "Tafel van 2",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-3": {
+      "label": "Tafel van 3",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-4": {
+      "label": "Tafel van 4",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-5": {
+      "label": "Tafel van 5",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-6": {
+      "label": "Tafel van 6",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-7": {
+      "label": "Tafel van 7",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-8": {
+      "label": "Tafel van 8",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-9": {
+      "label": "Tafel van 9",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    },
+    "tafel-10": {
+      "label": "Tafel van 10",
+      "goals": [
+        "lo:l4-2-2-17"
+      ]
+    }
   },
   "errorTypes": {
     "buurtafel": "Buurtafel: het product ernaast (bv. 8 × 3 i.p.v. 7 × 3)",
@@ -29,12 +92,91 @@
     "omgewisseld": "Cijfers omgewisseld (bv. 12 i.p.v. 21)",
     "andere": "Andere fout"
   },
-  "settings": {
-    "tables": { "type": "multi", "label": "Welke tafels?", "options": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "default": [2, 3, 4, 5], "minItems": 1 },
-    "count": { "type": "integer", "label": "Aantal vragen", "min": 5, "max": 30, "default": 10 }
+  "milestones": {
+    "eerste-tafel-beheerst": "Beheerst een hele tafel",
+    "drie-tafels-beheerst": "Beheerst drie tafels",
+    "typt-zonder-rooster": "Typt het antwoord zonder rooster",
+    "foutloze-vijf": "Vijf keer na elkaar juist"
   },
-  "xp": { "perCorrect": 5 },
-  "authors": ["Schoolwijs"],
+  "settings": {
+    "skills": {
+      "type": "multi",
+      "label": "Welke tafels?",
+      "options": [
+        {
+          "value": "tafel-1",
+          "label": "1"
+        },
+        {
+          "value": "tafel-2",
+          "label": "2"
+        },
+        {
+          "value": "tafel-3",
+          "label": "3"
+        },
+        {
+          "value": "tafel-4",
+          "label": "4"
+        },
+        {
+          "value": "tafel-5",
+          "label": "5"
+        },
+        {
+          "value": "tafel-6",
+          "label": "6"
+        },
+        {
+          "value": "tafel-7",
+          "label": "7"
+        },
+        {
+          "value": "tafel-8",
+          "label": "8"
+        },
+        {
+          "value": "tafel-9",
+          "label": "9"
+        },
+        {
+          "value": "tafel-10",
+          "label": "10"
+        }
+      ],
+      "default": [
+        "tafel-2",
+        "tafel-3",
+        "tafel-4",
+        "tafel-5"
+      ],
+      "minItems": 1
+    },
+    "aantal": {
+      "type": "integer",
+      "label": "Aantal nieuwe vragen",
+      "min": 5,
+      "max": 30,
+      "default": 10
+    },
+    "startNiveau": {
+      "type": "integer",
+      "label": "Startniveau (1 = makkelijk)",
+      "min": 1,
+      "max": 3,
+      "default": 1
+    },
+    "voorlezen": {
+      "type": "boolean",
+      "label": "Vragen voorlezen",
+      "default": false
+    }
+  },
+  "authors": [
+    "Schoolwijs"
+  ],
   "license": "CC-BY-NC-4.0",
-  "source": { "repo": "https://github.com/schoolwijs/app-tafeltrainer" }
+  "source": {
+    "repo": "https://github.com/schoolwijs/app-tafeltrainer"
+  }
 }
