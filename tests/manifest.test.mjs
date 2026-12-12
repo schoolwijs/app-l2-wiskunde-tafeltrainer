@@ -28,11 +28,7 @@ test('the tables on the start screen and in the manifest are the same, with the 
 test('every error type that a wrong answer can give is declared', () => {
   for (let a = 1; a <= 10; a++) for (let b = 1; b <= 10; b++) for (let response = 0; response <= 120; response++) {
     if (response === a * b) continue;
-    const verdict = EXERCISE.assess({ a, b, level: 2 }, String(response));
+    const verdict = EXERCISE.assess({ a, b }, String(response));
     assert.ok(keys.errorTypes.includes(verdict.errorType), `${a} × ${b}, answer ${response}`);
   }
-});
-
-test('the levels of the code are the start levels that a teacher can choose', () => {
-  assert.equal(manifest.settings.startNiveau.max, EXERCISE.levels);
 });

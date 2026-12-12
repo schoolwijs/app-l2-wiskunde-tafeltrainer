@@ -6,8 +6,8 @@ const start = html.indexOf('3. APP-SPECIFIC');
 const end = html.indexOf('4. ENGINE');
 const code = html.slice(html.indexOf('*/', start) + 2, html.lastIndexOf('/*', end));
 
-export const { EXERCISE, classifyError, explainMistake, hintFor, wrongChoices, grid } = new Function(
-  `${code}\nreturn { EXERCISE, classifyError, explainMistake, hintFor, wrongChoices, grid };`,
+export const { EXERCISE, classifyError, explainMistake, tablesLabel } = new Function(
+  `${code}\nreturn { EXERCISE, classifyError, explainMistake, tablesLabel };`,
 )();
 
 export const manifest = JSON.parse(readFileSync(new URL('../app/schoolwijs.json', import.meta.url), 'utf8'));
