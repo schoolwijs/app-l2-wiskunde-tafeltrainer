@@ -15,8 +15,8 @@ levert de leerstof, de uitleg bij fouten en het uiterlijk: een rustige kaart met
 2. **Beantwoord de som.** De som staat groot in beeld. De leerling typt het antwoord op het toetsenbord van de app, of op een
    gewoon toetsenbord, en drukt op *Controleer*.
 3. **Meteen feedback.** Is het antwoord juist, dan staat er *Helemaal goed!*. Is het fout, dan volgt een vriendelijke uitleg, bv.
-   "Bijna! 7 × 3 = 21. Jij gaf 24. Dat is 8 × 3, de buurtafel." Een foute som komt na drie andere vragen terug, en vroeg in
-   de volgende reeks.
+   "Bijna! 7 × 3 = 21. Jij gaf 24. Dat is 8 × 3, de buurtafel." Een foute som komt na drie andere vragen één keer terug, in de plaats van een nieuwe som, en vroeg in
+   de volgende reeks. Een reeks heeft dus altijd evenveel vragen als je koos.
 4. **Resultaat**: de score en de sommen om nog eens te oefenen.
 
 Een tafel is beheerst na drie juiste antwoorden op rij.
