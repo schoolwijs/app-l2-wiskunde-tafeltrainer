@@ -548,8 +548,12 @@ main.app:has(#start:not([hidden]), #end:not([hidden])) { max-width: 45rem; }
 .tt-key-wide { grid-column: span 2; }
 .tt-key-erase { color: var(--app-muted); }
 .tt-big { width: 100%; min-height: 3.4rem; font-size: 1.15rem; }
-#practice:has(.feedback) .answer { display: none; }
-#practice:has(.feedback) .stage .tt-sum { margin-bottom: 0; }
+/* The feedback comes over the keypad, in the place of the keypad. The keypad stays, but invisible: so the card and the sum do not move. */
+#panel { position: relative; }
+#panel > .feedback-slot { position: absolute; inset: 0; display: flex; align-items: center; }
+#panel > .feedback-slot > .feedback-reserve { display: none; }
+#panel > .feedback-slot > .feedback { flex: 1; }
+#practice:is([data-phase='juist'], [data-phase='feedback']) #panel .answer { visibility: hidden; }
 
 /* feedback: a card under the sum, centered, with a wide button */
 #panel .feedback { align-items: center; max-width: 32rem; margin: 0 auto; padding: 1rem; text-align: center; font-size: 1.15rem; }
@@ -560,7 +564,6 @@ main.app:has(#start:not([hidden]), #end:not([hidden])) { max-width: 45rem; }
 .is-classroom #panel .feedback { background: none; padding: 0; }
 .is-classroom #panel .feedback :is(.title, .text) { display: none; }
 .is-classroom .tt-sum { font-size: min(9rem, 13.5cqw); }
-#practice:has(.feedback) .tt-big { display: none; }
 /* the digibord: the sum over the full width, the buttons under it */
 .is-classroom #practice[data-layout='eigen'] { grid-template-columns: minmax(0, 1fr); }
 .is-classroom #panel { display: flex; flex-direction: column; align-items: center; }
