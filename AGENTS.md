@@ -4,28 +4,26 @@ Instructions for AI coding agents (Claude, etc.) that work in `schoolwijs/app-ta
 
 ## A worked-out app
 
-This repository is a worked-out app. It is a complete Schoolwijs app: one learning goal, tests, a README, a cover, and a release with every push. Makers read it to see how a finished app looks. The org profile of [`schoolwijs/.github`](https://github.com/schoolwijs/.github/blob/main/profile/README.md) says where to start.
+This repository is a worked-out app. It is built on the hero template [`schoolwijs/template-app`](https://github.com/schoolwijs/template-app): it has the layout, the tools and the motor of the template. Makers read it to see how a finished app looks. The org profile of [`schoolwijs/.github`](https://github.com/schoolwijs/.github/blob/main/profile/README.md) says where to start.
 
-The app does not use the motor of [`schoolwijs/template-app`](https://github.com/schoolwijs/template-app). It has its own code, with no build step and no dependencies. A new app starts from the template.
+`app/index.html` has the four parts of the template. Part 3 (`EXERCISE`) is the Tafeltrainer. The rest is the motor.
 
 When you change the app:
 
-- Keep it an example of good work: clear Dutch texts, a good layout on each screen size, and tests for each change of behavior.
-- Keep the README true. It names each part of the SDK that the app uses, and each type of error. Change it in the same commit as the code.
-- Keep the manifest (`schoolwijs.json`) true: the `skills` with their goal codes, the `errorTypes` and the `settings`.
-- Do not add a build step or a dependency. The app opens with `python3 -m http.server`, and `node --test` runs the tests.
+- Change only part 3 and the own CSS of block 2b. Part 4 and the block `TEMPLATE-COMPONENTS` come from the template. Update them with `tools/upgrade_motor.mjs`. A change that is good for every app goes to `template-app`, in a pull request there.
+- Keep it an example of good work: clear Dutch texts, a good layout on each screen size, and a test for each change of behavior.
+- Keep `sw-keys` in `app/index.html`, `app/schoolwijs.json` and the README the same. `tests/manifest.test.mjs` and `tools/check_app.mjs` check this.
+- Keep the code of part 3 free of the engine. The tests load part 3 on its own.
 
 ## Checks
 
-- Run the tests: `node --test`.
-- Check the bundle with `check.mjs` of Schoolwijs, as [`llms.txt`](https://www.schoolwijs.be/llms.txt) says. Do not put `check.mjs` in the repository.
-- Each push to `main` makes a release with `tafeltrainer.zip`, with the shared workflow in `.github/workflows/schoolwijs.yml`. Schoolwijs trusts this repository, so a new version goes live at once.
+Run these before each commit. They need Node 22 or later, and Google Chrome for the second one.
 
-## Language
+- `node --test` runs the tests of part 3.
+- `node tools/check_app.mjs app` runs `check.mjs` of Schoolwijs and plays every screen in Chrome. Do not put `check.mjs` in the repository.
 
-- Code is English: identifiers, comments, test names, commit messages and branch names. A comment or test name that names a Dutch term puts the Dutch word between brackets after the English name.
-- What users see is Dutch, in *klare taal* (B1 level): the texts of the app, the README and the feedback.
+Each push to `main` makes a release with `tafeltrainer.zip`, with the shared workflow in `.github/workflows/schoolwijs.yml`. Schoolwijs trusts this repository, so a new version goes live at once.
 
-## Commits
+## Language, style and commits
 
-Follow `AGENTS.md` of [`schoolwijs/platform`](https://github.com/schoolwijs/platform): one change per commit, with a message in Arlo's Git notation (`<risk> <intention> <description>`), in English. Work on a branch and open a pull request.
+Follow `AGENTS.md` of [`schoolwijs/platform`](https://github.com/schoolwijs/platform) and of `schoolwijs/template-app`. The Dutch words and their names in the code are in `docs/glossary.md`. Work on a branch and open a pull request.
